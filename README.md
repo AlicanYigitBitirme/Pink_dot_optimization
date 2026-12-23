@@ -1,6 +1,6 @@
-# 2D Kalman Filter for IMU and AVL Sensor Fusion
+# 2D Kalman Filter for IMU and AVL Sensor Fusion and Pink Dot Optimization
 
-This module implements a **Kalman Filter (KF)** that fuses **IMU** (accelerometer and gyroscope) measurements with **AVL** (`pred_easting`, `pred_northing`) position estimates in a 2D (**Easting / Northing**) plane. It applies a **chi-square gating test** to reject outlier measurements and exports a comparison against dead reckoning (IMU-only) and AVL-only positioning to `KF_results.csv`.
+This module implements a **Kalman Filter (KF)** that fuses **IMU** (accelerometer and gyroscope) measurements with **AVL** (`pred_easting`, `pred_northing`) position estimates in a 2D (**Easting / Northing**) plane. It applies a **chi-square gating test** to reject outlier measurements and exports a comparison against dead reckoning (IMU-only) and AVL-only positioning to `KF_results.csv`. Pink dot is optimized via Recursive Least Square.
 
 ---
 
@@ -14,9 +14,8 @@ This module implements a **Kalman Filter (KF)** that fuses **IMU** (acceleromete
      ```text
       x_k = [ E_k,  N_k,  vE_k,  vN ]
    - Runs a discrete-time prediction step (`prediction`) using state transition matrix `F` and control input matrix `B`.
-<img width="2100" height="1500" alt="KF_results" src="https://github.com/user-attachments/assets/4d106ccd-04a1-45cd-bc67-386f9e564e82" />
+<img width="2100" height="1500" alt="KF_pink_results" src="https://github.com/user-attachments/assets/99ee0ba8-9e4d-45ec-80b1-9aa0ce8c3267" />
 
-> **Note:** Although `SIGMA_B_RW` and `P0_BIAS` are defined as constants at the top of the script, bias is not yet included as a state variable in the current 4-state (`[E, N, vE, vN]`) model.
 
 ---
 
